@@ -1,0 +1,89 @@
+Al Gerbens K7SBK
+1038 E. 6th Place
+Mesa, AZ 85203
+
+73 Magazine
+March 1978
+p98-102
+
+Programming Coil Design
+-- at last...
+a use for computers!
+
+The next time you're faced with winding a small coil needed to add inductance to your pet project, 
+why not put your microcomputer to work as an assistant?  Make sure your BASIC interpreter is resident, 
+and then load the coil design program described here.  Sit back and start designing single layer, 
+close-wound coils, using enameled copper (magnet) wire.
+
+Program Execution
+Let's work our way through a typical run, and I think you'll wind up (pun) agreeing it's a pretty 
+useful design tool.  
+
+Inductance or Reactance?
+The designing of a coil begins with a need for a specific quantity of inductive reactance.  The 
+program will accept either required inductance in microhenrys or required inductive reactance 
+at a specified frequency.  If you select the latter, then the program simply calculates the 
+inductance in microhenrys, which will result in the reactance you require.
+
+Coil Form
+Next you're asked to select a coil form.  Composition resistor bodies are excellent small coil 
+forms, with consistent diameters and a built-in set of leads to solder to.  Coil form options, 
+therefore, include 1/4, 1/2, one and two Wall resistor bodies, as well as a fifth option called 
+"other form."  Select it and you can enter the diameter of any form you intend using.  Incidentally 
+if you choose a resistor body as a coil form, keep the value of the resistor as high as possible.
+
+Wire Size
+Now enter wire size in gauge.  The program handles any wire size from 12 to 40 gauge.  The section 
+of the program which handles the gauge to diameter conversion is easily modified to expand or 
+reduce capability.  The diameter of the wire obtained from the appropriate "If-Then" statement 
+determines the number of close-wound turns of wire per inch of coil length.
+
+Design Output
+Your computer now performs a few mathematical manipulations and outputs:
+1.  A recap of wire size for your information.
+2.  The diameter of the coil form in inches (even if you chose a resistor body as a form).
+3.  The number of turns of wire required to yield the desired inductance.
+4.  The length of the single close-wound layer of turns in inches.
+5.  The length to diameter ration.
+6.  Any recommendations which are appropriate.
+
+If the length to diameter ration is less than one or greater than ten, you will receive an error 
+message, recommending a change in either wire size or coil form diameter.  If the coil is too 
+long to fit on the body of a resistor you have selected, then this information will be displayed 
+at this time.  You're then asked if you would like to select another coil form and/or wire size
+combination.
+
+Program Discussion
+I thought about incorporating a recommendation for wire size and form diameter to yield an 
+optimum length to diameter ration.  This is certainly possible, and you may want to try it.  
+Most people won't have the large selection of wire sizes or even standard-size coil forms 
+required to implement the recommendations.  Therefore, I left the wire size and form diameter 
+inputs up to the operator. Look at line sixty-eight.  The variable H represents the required 
+inductance in microhenrys.  This is increased by twenty-five percent in line sixty-eight.  If 
+you find that the coils wound using this program yield a relatively high inductance, just change 
+line sixty-eight to read, perhaps:
+    H=1.15*H,
+and vice versa for the other way around.
+
+System Requirement
+The program occupies approximately 2.5K of RAM, not counting the BASIC interpreter.  I have it 
+running on an 18K, Z-80 Digital Group system, with thirty-two characters per line video display.  
+The latter is the reason for line twenty-six, which is just a loop to allow time to read the 
+scrolled presentation.
+
+Potential Changes
+How about altering this program to allow the operator to input the coil forms and wire sizes he 
+has available, and let the computer output the best combination?  It is also quite possible to 
+include "non-close-wound" coils by inputting turns-per-inch information.  If you try this, watch 
+out for that multiplier in line sixty-eight.  It's probably too big.
+
+This program will allow you to quickly optimize coil specfications using your microcomputer.  It 
+additionally incorporates readily available resistor bodies as coil form options.  Even if you're 
+not into home brewing equipment, I think you'll enjoy trying and expanding on this application of 
+a micromputer.
+
+References
+1:  Mark's Mechanical Engineering Handbook, 6th Edition, McGraw-Hill Publishers.
+2:  "Graphical Coil Winding Aid," E.E. Palmer, Ham Radio Magazine, Aprill 1977
+
+ 
